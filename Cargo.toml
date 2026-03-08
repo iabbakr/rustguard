@@ -1,0 +1,73 @@
+[package]
+name        = "rustguard"
+version     = "0.1.0"
+edition     = "2021"
+description = "High-performance log parser & real-time anomaly detector"
+authors     = ["Abubakar Ibrahim <Abubakaribrahim603@gmail.com>"]
+license     = "MIT"
+readme      = "README.md"
+
+[[bin]]
+name = "rustguard"
+path = "src/main.rs"
+
+# ─── Optional Kafka feature ───────────────────────────────────────────────────
+[features]
+default = ["kafka"]
+kafka   = ["rdkafka"]
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Web framework
+actix-web  = "4"
+actix-cors = "0.7"
+
+# CLI
+clap = { version = "4", features = ["derive", "env"] }
+
+# Serialization
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database (Postgres)
+sqlx = { version = "0.7", features = [
+  "runtime-tokio-native-tls",
+  "postgres",
+  "uuid",
+  "chrono",
+  "json",
+] }
+
+# Kafka (feature-gated)
+rdkafka = { version = "0.36", optional = true, features = ["cmake-build"] }
+
+# Identifiers and time
+uuid   = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Parsing
+regex = "1"
+
+# Error handling
+thiserror = "1"
+anyhow    = "1"
+
+# Logging / tracing
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Terminal output
+colored   = "2"
+tabled    = "0.15"
+
+# File watching (watch command)
+notify = "6"
+
+# Environment
+dotenv = "0.15"
+indicatif = "0.18.4"
+
+[dev-dependencies]
+tokio-test = "0.4"

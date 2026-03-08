@@ -1,0 +1,31 @@
+/target
+.env
+*.pem
+*.key
+
+# --- Rust / Cargo ---
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# --- Environment & Secrets ---
+.env
+.env.local
+.env.*.local
+
+# --- Database & Persistence ---
+# If you use SQLite for testing or have local PG data exports
+*.db
+*.db-journal
+*.sql.dump
+
+# --- IDEs & Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# --- Docker ---
+# Ignore local data volumes if you run DBs in containers
+/pg_data/
