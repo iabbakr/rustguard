@@ -6,7 +6,6 @@
 # --- Rust / Cargo ---
 /target/
 **/*.rs.bk
-Cargo.lock
 
 # --- Environment & Secrets ---
 .env
@@ -29,3 +28,5 @@ Cargo.lock
 # --- Docker ---
 # Ignore local data volumes if you run DBs in containers
 /pg_data/
+
+.md2
